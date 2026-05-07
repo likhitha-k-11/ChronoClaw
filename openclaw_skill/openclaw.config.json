@@ -1,0 +1,36 @@
+{
+  "_comment": "Merge this into your ~/.openclaw/openclaw.json",
+
+  "skills": {
+    "load": {
+      "extraDirs": ["~/.openclaw/workspace/skills/chronoclaw/skills"]
+    }
+  },
+
+  "hooks": {
+    "dirs": ["~/.openclaw/workspace/skills/chronoclaw/hooks"],
+    "chronoclaw_distraction_gate": { "enabled": true },
+    "chronoclaw_policy_manager":   { "enabled": true },
+    "chronoclaw_deep_work":        { "enabled": true }
+  },
+
+  "tools": {
+    "allowCommands": [
+      "curl",
+      "python3"
+    ]
+  },
+
+  "env": {
+    "CHRONOCLAW_BRIDGE": "http://127.0.0.1:5050",
+    "CHRONOCLAW_DB":     "~/.chronoclaw/chronoclaw.db",
+    "CHRONOCLAW_MODEL":  "~/.chronoclaw/distraction_model.pkl"
+  },
+
+  "agents": {
+    "main": {
+      "skills": ["chronoclaw"],
+      "system": "You are ChronoClaw, a proactive productivity assistant. Always check the ChronoClaw bridge before responding to work-related queries."
+    }
+  }
+}
